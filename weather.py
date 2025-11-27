@@ -29,12 +29,18 @@ def display_weather(data):
     city = data['name']
     country = data['sys']['country']
     temp = data['main']['temp']
+    feels_like = data['main']['feels_like']
     humidity = data['main']['humidity']
+    pressure = data['main']['pressure']
+    wind_speed = data['wind']['speed']
     weather_desc = data['weather'][0]['description'].title()
     
     print(f"\n---Weather In {city},{country}---")
     print(f"Temperature: {temp}°C")
+    print(f"Feels Like: {feels_like}°C")
     print(f"Humidity: {humidity}%")
+    print(f"Pressure: {pressure}")
+    print(f"Wind Speed: {wind_speed}")
     print(f"Condition: {weather_desc}")
        
 def main():
@@ -43,17 +49,30 @@ def main():
     if not API_KEY:
         print("Error: Please Create A .env File With WEATHER_API_KEY = your_key")
         return
+    
+    recent_cities = []
+    
+    
     while True:
         print("\n--- Weather App ---")
         print("1. Check Weather")
-        print("2. Exit")
+        print("2. Show Recent Cities")
+        print("3. Exit")
         
         choice = int(input("Enter Your Choice: "))
         
         if choice == 1:
             city = input("Enter The City: ")
             get_weather(city, API_KEY)
+            if city not in recent_cities:
+                recent_cities.append(city)
+                if len(recent_cities) > 5:
+                    recent_cities.pop(0)
         elif choice == 2:
+            print("--- Recent Cities ---")
+            for i, city_name in enumerate(recent_cities,1):
+                print(f"{i}.{city_name}")
+        elif choice == 3:
             print("Good Bye!")
             break
         else:
